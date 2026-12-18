@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 LOCAL_MODEL_DIR = Path("saved_model")
-FALLBACK_MODEL_ID = "w11wo/indonesian-roberta-base-sentiment-classifier"
+FALLBACK_MODEL_ID = "indrwjyn/indobert-bni-sentiment"
 
 # Stopwords Bahasa Indonesia + kata umum non-informatif untuk WordCloud ulasan BNI
 STOPWORDS_ID = {
