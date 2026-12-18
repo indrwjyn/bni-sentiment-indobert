@@ -81,7 +81,7 @@ def load_transformer_pipeline(model_source: str | Path):
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
     source_str = str(model_source)
-    tokenizer = AutoTokenizer.from_pretrained(source_str)
+    tokenizer = AutoTokenizer.from_pretrained(source_str, use_fast=False)
     model = AutoModelForSequenceClassification.from_pretrained(source_str)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to(device)
