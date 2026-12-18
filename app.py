@@ -41,12 +41,12 @@ st.set_page_config(
 CUSTOM_CSS = """
 <style>
     .hero-card {
-        background: linear-gradient(135deg, #005E6A 0%, #008B8B 65%, #F15A22 140%);
+        background: linear-gradient(135deg, #2563EB 0%, #4F46E5 50%, #7C3AED 100%);
         padding: 1.4rem 1.8rem;
-        border-radius: 14px;
+        border-radius: 16px;
         color: #FFFFFF;
         margin-bottom: 1.2rem;
-        box-shadow: 0 6px 18px rgba(0, 94, 106, 0.16);
+        box-shadow: 0 10px 25px rgba(79, 70, 229, 0.25);
     }
     .hero-title {
         font-size: 1.65rem;
@@ -60,9 +60,9 @@ CUSTOM_CSS = """
         margin: 0;
     }
     .result-badge-pos {
-        background: #ECFDF5;
-        border: 1.5px solid #16A34A;
-        color: #166534;
+        background: rgba(34, 197, 94, 0.12);
+        border: 1.5px solid #22C55E;
+        color: #16A34A;
         padding: 0.9rem 1.1rem;
         border-radius: 12px;
         font-weight: 700;
@@ -70,9 +70,9 @@ CUSTOM_CSS = """
         text-align: center;
     }
     .result-badge-neg {
-        background: #FEF2F2;
-        border: 1.5px solid #DC2626;
-        color: #991B1B;
+        background: rgba(239, 68, 68, 0.12);
+        border: 1.5px solid #EF4444;
+        color: #DC2626;
         padding: 0.9rem 1.1rem;
         border-radius: 12px;
         font-weight: 700;
@@ -80,10 +80,24 @@ CUSTOM_CSS = """
         text-align: center;
     }
     .metric-box {
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
-        border-radius: 10px;
+        background: rgba(79, 70, 229, 0.06);
+        border: 1px solid rgba(99, 102, 241, 0.22);
+        border-radius: 12px;
         padding: 0.85rem 1rem;
+    }
+    /* Tombol utama bergaya biru-indigo */
+    div.stButton > button[kind="primary"],
+    div.stDownloadButton > button {
+        background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%) !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 10px !important;
+        font-weight: 600 !important;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    div.stButton > button[kind="primary"]:hover,
+    div.stDownloadButton > button:hover {
+        background: linear-gradient(135deg, #1D4ED8 0%, #4338CA 100%) !important;
     }
 </style>
 """
