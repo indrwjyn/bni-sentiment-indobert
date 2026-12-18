@@ -81,8 +81,16 @@ def load_transformer_pipeline(model_source: str | Path):
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
     source_str = str(model_source)
-    tokenizer = AutoTokenizer.from_pretrained(source_str, use_fast=False)
-    model = AutoModelForSequenceClassification.from_pretrained(source_str)
+    if source_str == FALLBACK_MODEL_ID:
+        # Bobot model fine-tuned kamu ada di subfolder "saved_model" di Hugging Face
+        model = AutoModelForSequenceClassification.from_pretrained(
+            source_str, subfolder="saved_model"
+        )
+        # Pakai tokenizer resmi IndoBERT yang lengkap
+        tokenizer = AutoTokenizer.from_pretrained("indobenchmark/indobert-base-p1")
+    else:
+        tokenizer = AutoTokenizer.from_pretrained(source_str)
+        model = AutoModelForSequenceClassification.from_pretrained(source_str)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to(device)
     model.eval()
