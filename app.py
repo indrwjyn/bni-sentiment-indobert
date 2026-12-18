@@ -99,6 +99,26 @@ CUSTOM_CSS = """
     div.stDownloadButton > button:hover {
         background: linear-gradient(135deg, #1D4ED8 0%, #4338CA 100%) !important;
     }
+    /* Menyamakan warna kotak st.warning, st.success, st.info di sidebar */
+    div[data-testid="stAlert"] {
+        background: rgba(79, 70, 229, 0.14) !important;
+        border: 1px solid rgba(99, 102, 241, 0.35) !important;
+        border-radius: 12px !important;
+        color: #E2E8F0 !important;
+    }
+    div[data-testid="stAlert"] p,
+    div[data-testid="stAlert"] code {
+        color: #E2E8F0 !important;
+    }
+    div[data-testid="stAlert"] code {
+        background: rgba(15, 23, 42, 0.6) !important;
+        padding: 0.1rem 0.35rem;
+        border-radius: 6px;
+    }
+    /* Sidebar navy-slate agar sama dengan config.toml */
+    section[data-testid="stSidebar"] {
+        background-color: #1E293B !important;
+    }
 </style>
 """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
@@ -179,11 +199,6 @@ with st.sidebar:
             index=0,
         )
     else:
-        st.warning(
-            "Folder `./saved_model` belum ditemukan. Saat ini menggunakan model Transformer Indonesia pre-trained "
-            "sebagai fallback agar aplikasi langsung bisa diuji. Jalankan `train_indobert_colab.ipynb` atau "
-            "`train_indobert.py` untuk memakai model fine-tuned BNI."
-        )
         model_choice = f"Pre-trained Fallback ({FALLBACK_MODEL_ID})"
 
     active_source = str(LOCAL_MODEL_DIR) if model_choice.startswith("Model Fine-Tuned") else FALLBACK_MODEL_ID
